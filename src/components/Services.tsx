@@ -4,39 +4,51 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 import type { Service } from "@/lib/types";
 import { SectionHeading, stagger, fadeUp } from "@/components/Reveal";
-import { DashboardMock } from "@/components/FeaturedWorks";
 
-const DETAILS: Record<string, { duration: string; tools: string[]; extra: string }> = {
+const DETAILS: Record<
+  string,
+  { duration: string; tools: string[]; extra: string; gif: string; gifAlt: string }
+> = {
   "Frontend Development": {
     duration: "1–3 weeks",
     tools: ["React", "Next.js", "TypeScript"],
     // No extra paragraph: the Neon description already says this, and
     // rendering both showed two near-identical paragraphs back-to-back.
     extra: "",
+    gif: "/services/frontend.gif",
+    gifAlt: "White cat working on a pink laptop",
   },
   "Responsive UI Development": {
     duration: "1–2 weeks",
     tools: ["Tailwind CSS", "Bootstrap", "Material UI", "DaisyUI", "Framer Motion"],
     extra:
       "Interfaces that hold up on phones, tablets and desktops, with motion that guides attention instead of getting in the way. I check layouts at real sizes, not just on my own screen.",
+    gif: "/services/responsive.gif",
+    gifAlt: "Character working on a laptop showing a page layout",
   },
   "API Integration": {
     duration: "1–2 weeks",
     tools: ["REST APIs", "Axios", "TypeScript"],
     extra:
       "I connect the frontend to real data: fetching lists, submitting forms, handling loading and error states, and keeping the UI in sync with what the server returns.",
+    gif: "/services/api.gif",
+    gifAlt: "Character at a laptop with chat bubbles",
   },
   "Forms & State Management": {
     duration: "1–2 weeks",
     tools: ["React Hook Form", "Zod", "Redux Toolkit", "Context API"],
     extra:
       "Forms that validate as you type, with clear errors and no lost input. Shared state stays predictable, so screens agree with each other instead of drifting apart.",
+    gif: "/services/forms.gif",
+    gifAlt: "Panda typing at a computer",
   },
   "Reusable Components & Design Systems": {
     duration: "1–3 weeks",
     tools: ["React", "TypeScript", "Tailwind CSS", "Framer Motion"],
     extra:
       "Reusable components and consistent patterns keep a product coherent: the same building blocks, the same behaviour, everywhere. New screens get faster to build, and the whole product is easier to maintain.",
+    gif: "/services/components.gif",
+    gifAlt: "Bunny thinking at a laptop",
   },
 };
 
@@ -55,7 +67,7 @@ export default function Services({ services }: { services: Service[] }) {
         >
           {services.map((s, i) => {
             const isOpen = open === i;
-            const d = DETAILS[s.title] ?? { duration: "1–2 weeks", tools: [], extra: "" };
+            const d = DETAILS[s.title] ?? { duration: "1–2 weeks", tools: [], extra: "", gif: "", gifAlt: "" };
             return (
               <motion.div
                 key={s.id}
@@ -128,9 +140,18 @@ export default function Services({ services }: { services: Service[] }) {
                             ))}
                           </div>
                         </div>
-                        <div className="hidden rotate-2 transition-transform duration-500 hover:rotate-0 hover:scale-[1.02] md:block">
-                          <DashboardMock title={s.title} variant={i % 2} />
-                        </div>
+                        {d.gif ? (
+                          <div className="hidden rotate-2 transition-transform duration-500 hover:rotate-0 hover:scale-[1.02] md:block">
+                            <img
+                              src={d.gif}
+                              alt={d.gifAlt}
+                              width={512}
+                              height={512}
+                              loading="lazy"
+                              className="h-auto w-full rounded-2xl border border-line bg-white dark:border-night-line"
+                            />
+                          </div>
+                        ) : null}
                       </div>
                     </motion.div>
                   )}
