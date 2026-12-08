@@ -141,7 +141,7 @@ export default function Services({ services }: { services: Service[] }) {
                           </div>
                         </div>
                         {d.gif ? (
-                          <div className="hidden rotate-2 transition-transform duration-500 hover:rotate-0 hover:scale-[1.02] md:block">
+                          <div className="mx-auto w-full max-w-[300px] rotate-2 transition-transform duration-500 hover:rotate-0 hover:scale-[1.02] md:mx-0 md:max-w-none">
                             <img
                               src={d.gif}
                               alt={d.gifAlt}
