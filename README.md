@@ -1,92 +1,83 @@
 # Kaung Htet Zan Thar — Portfolio
 
-Portfolio website for **Kaung Htet Zan Thar**, Frontend Developer based in
-Yangon, Myanmar. Built with **Next.js (App Router), React, TypeScript,
-Tailwind CSS and Framer Motion**, with the content stored in **Neon
-PostgreSQL (serverless)**.
+Personal portfolio of **Kaung Htet Zan Thar**, a frontend developer based in
+Yangon, Myanmar. The site presents his experience, skills, featured
+projects, and services — with all content served live from a database
+rather than hard-coded into the pages.
 
-The layout follows the Zolt portfolio reference
-(`https://zolt-portfolio.framer.website/`): dotted warm canvas, left icon
-nav, hero with a hanging ID badge, About bento, Featured Works, Stacks &
-Experience with an ocean-blue timeline, a numbered Services accordion, and a
-Hire Me / contact closing — rebuilt with Framer Motion throughout
-(`whileInView` reveals, staggered entrances, spring hovers, an animated
-accordion, scroll-spy nav and a scroll progress bar).
+**Live:** [kaunghtetzanthar.com](https://kaunghtetzanthar.com)
 
-## Content
+## Highlights
 
-The data lives in Neon, project **kaung-portfolio**, database **neondb**
-(region `aws-ap-southeast-1`, Postgres 17), in 7 tables:
+- **Database-driven content** — profile, skills, experience, projects,
+  services, education, and socials are stored in Neon Postgres and rendered
+  from the database, so updating the site means updating rows, not code
+- **CV download** — the real CV PDF is served from the database through
+  `/api/cv`, alongside the profile photo at `/api/photo`
+- **Motion-rich interface** — scroll-triggered reveals, staggered
+  entrances, spring hover states, an animated services accordion, scroll-spy
+  navigation, and a scroll progress bar, all built with Framer Motion
+- **Light and dark themes** with a warm, dotted-canvas design system
+- **SEO-ready** — sitemap, search-engine verification, and a custom domain
 
-| Table | Rows | Contents |
-| --- | --- | --- |
-| profile | 1 | Name, title, location, email, phone, bio |
-| skills | 27 | Grouped by category (Frontend, Frameworks, Styling, …) |
-| experience | 2 | Innovix Solutions — Junior Frontend Developer, Frontend Developer Intern |
-| projects | 3 | Core Insurance System, Customer Care Admin Panel, Personal Portfolio |
-| services | 5 | Frontend Development, Responsive UI, API Integration, Forms & State, Reusable Components |
-| education | 1 | B.C.Sc., University of Computer Studies, Magway (expected Feb 2027) |
-| socials | 2 | Email, GitHub (@Zenn257920) |
+## Sections
 
-The site reads these tables server-side live on every request
-(`src/lib/neon.ts`, `dynamic = "force-dynamic"`, `revalidate = 0`). When `DATABASE_URL` is not set,
-it falls back to the embedded snapshot in `src/data/portfolio.ts`, so the
-site still builds and renders without a database.
+- **Hero** — introduction with a hanging ID-badge visual
+- **About** — bento-style summary of background and focus
+- **Featured Works** — production projects, including the AMI life
+  insurance Core Insurance System and its Customer Care Admin Panel
+- **Stacks & Experience** — skills grouped by category, with a work timeline
+- **Services** — Frontend Development, Responsive UI, API Integration,
+  Forms & State, and Reusable Components
+- **Hire Me** — contact closing section
 
-## Setup
+## Tech Stack
+
+| Layer | Choice |
+| --- | --- |
+| Framework | Next.js (App Router) + React + TypeScript |
+| Styling | Tailwind CSS |
+| Animation | Framer Motion |
+| Database | Neon Postgres (serverless) |
+| Hosting | Vercel, custom domain via Cloudflare DNS |
+
+## Content Model
+
+Content lives in Neon Postgres across seven tables:
+
+| Table | Contents |
+| --- | --- |
+| `profile` | Name, title, location, email, phone, bio, CV PDF, photo |
+| `skills` | Skills grouped by category |
+| `experience` | Roles at Innovix Solutions |
+| `projects` | Featured work with descriptions and links |
+| `services` | Service offerings |
+| `education` | B.C.Sc., University of Computer Studies, Magway |
+| `socials` | Email and GitHub links |
+
+## Getting Started
 
 ```bash
 npm install
-cp .env.example .env.local   # fill in your Neon connection string
-npm run dev                  # http://localhost:3000
+# create .env.local with DATABASE_URL (Neon Postgres connection string)
+npm run db:seed     # seed the content tables
+npm run dev         # http://localhost:3000
 ```
 
-## Environment
+### Environment variables
 
-```bash
-DATABASE_URL=postgresql://<role>:<password>@<your-neon-endpoint-host>/neondb?sslmode=require
-```
+| Name | Purpose |
+| --- | --- |
+| `DATABASE_URL` | Neon Postgres connection string |
 
-Get the pooled connection string from the Neon console (project
-"kaung-portfolio" → Connection details). **Never commit `.env.local` or any
-real password / connection string.** `.env.example` contains only a
-placeholder.
+Never commit real values — `.env.local` is gitignored.
 
-## Database
+## Scripts
 
-```bash
-# Create the tables
-psql "$DATABASE_URL" -f db/schema.sql
-# Seed them from the resume data
-psql "$DATABASE_URL" -f db/seed.sql
-# or, with Node:
-npm run db:seed
-```
-
-## Build
-
-```bash
-npm run typecheck
-npm run build
-npm start
-```
-
-## Deploy (Vercel)
-
-1. Import this repository in Vercel.
-2. Add the `DATABASE_URL` environment variable (the pooled Neon
-   connection string).
-3. Deploy. The site fetches the Neon data live on every request, so
-   edits in Neon show up immediately — but only when `DATABASE_URL` is
-   set as an environment variable in Vercel; without it the site shows
-   the embedded snapshot.
-
-## Motion notes
-
-Framer Motion drives the page: hero badge springs in, sections fade/slide
-up on scroll with staggered children, the skill marquee loops, the
-contribution grid and dashboard charts animate in, the services accordion
-uses `AnimatePresence`, and the left nav highlights the section in view.
-The reference site's exact Framer template assets (photos, music player,
-testimonials) are not reproduced — the content here is Kaung's own data,
-and no testimonials or retainer pricing are invented.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Production build |
+| `npm run typecheck` | TypeScript check |
+| `npm run lint` | Lint the codebase |
+| `npm run db:seed` | Seed the content tables |
