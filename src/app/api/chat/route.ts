@@ -40,9 +40,11 @@ Rules:
 Facts:
 ${AGENT_FACTS}`;
 
-async function askGemini(history: AgentMessage[]): Promise<string | null> {
+async function askGemini(
+  history: AgentMessage[],
+): Promise<{ text: string | null; status: string }> {
   const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) return null;
+  if (!apiKey) return { text: null, status: "no-key" };
   const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
 
   const controller = new AbortController();
@@ -69,7 +71,7 @@ async function askGemini(history: AgentMessage[]): Promise<string | null> {
     );
     if (!res.ok) {
       console.error(`Gemini request failed with status ${res.status}`);
-      return null;
+      return { text: null, status: `http-${res.status}` };
     }
     const data = (await res.json()) as {
       candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
@@ -78,10 +80,10 @@ async function askGemini(history: AgentMessage[]): Promise<string | null> {
       ?.map((part) => part.text ?? "")
       .join("")
       .trim();
-    return text || null;
+    return { text: text || null, status: text ? "ok" : "empty" };
   } catch {
     console.error("Gemini request errored or timed out");
-    return null;
+    return { text: null, status: "timeout-or-network" };
   } finally {
     clearTimeout(timeout);
   }
@@ -138,7 +140,13 @@ export async function POST(request: Request) {
 
   // Hybrid step 2: Gemini for open-ended questions, fallback if unavailable.
   const ai = await askGemini(history);
-  if (ai) return Response.json({ answer: ai, source: "gemini" });
+  if (ai.text) return Response.json({ answer: ai.text, source: "gemini" });
 
-  return Response.json({ answer: fallbackAnswer(question), source: "fallback" });
+  // geminiStatus is a harmless diagnostic (no key material) so setup
+  // problems can be identified from the response alone.
+  return Response.json({
+    answer: fallbackAnswer(question),
+    source: "fallback",
+    geminiStatus: ai.status,
+  });
 }

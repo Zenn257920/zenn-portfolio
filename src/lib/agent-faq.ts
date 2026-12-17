@@ -204,17 +204,17 @@ const FAQ_RULES: Array<[RegExp, string, string]> = [
     PROJECTS_OVERVIEW_MY,
   ],
   [
-    /where|location|based|yangon|myanmar|ဘယ်မှာ|နေတာ/,
+    /where (is|are) (kaung|he|you)|where.*based|location|kaung.*ဘယ်မှာ|ဘယ်မှာ.*နေတာ/,
     "Kaung is based in Yangon, Myanmar.",
     "Kaung က Yangon, Myanmar မှာ အခြေစိုက်ပါတယ်။",
   ],
   [
-    /who|about|kaung|zenn|ဘယ်သူ/,
+    /who (is|are) (kaung|zenn|he|you)|about (kaung|zenn|him|you|yourself)|\bkaung\b|\bzenn\b|kaung.*ဘယ်သူ|မင်း.*ဘယ်သူ/,
     "Kaung Htet Zan Thar (Zenn) is a Frontend Developer based in Yangon, Myanmar, building web apps with React, Next.js and TypeScript. He previously worked at Innovix Solutions on an insurance system and its admin panel, and has live projects including Shoppie, Smart Ride, We Talk and an HR attendance system.",
     "Kaung Htet Zan Thar (Zenn) က Yangon အခြေစိုက် Frontend Developer ပါ။ React, Next.js, TypeScript ဖြင့် web app တွေ ဆောက်ပြီး Innovix Solutions မှာ insurance system နဲ့ admin panel လုပ်ခဲ့ပါတယ်။ Shoppie, Smart Ride, We Talk, HR Attendance စတဲ့ live project တွေ ရှိပါတယ်။",
   ],
   [
-    /hello|hi|hey|မင်္ဂလာ/,
+    /\bhello\b|\bhi\b|\bhey\b|မင်္ဂလာ/,
     "Hello! Ask me about Kaung's skills, projects or experience — I can explain each project in detail.",
     "မင်္ဂလာပါ။ Kaung ရဲ့ skills, projects, experience အကြောင်း မေးနိုင်ပါတယ် — project တစ်ခုချင်း အသေးစိတ် ရှင်းပြပေးနိုင်ပါတယ်။",
   ],
@@ -234,6 +234,16 @@ export function faqAnswer(question: string): string | null {
     return null;
   }
   const burmese = isBurmese(question);
+  // "Who is <someone else>?" is off-topic for a portfolio agent — redirect
+  // instead of answering about Kaung.
+  if (
+    /who (is|are) (?!kaung\b|zenn\b|he\b|you\b)/.test(text) ||
+    /where (is|are) (?!kaung\b|he\b|you\b)/.test(text)
+  ) {
+    return burmese
+      ? "ကျွန်တော်က Kaung ရဲ့ portfolio assistant ပါ။ Kaung ရဲ့ skills, projects, experience အကြောင်းပဲ ဖြေပေးနိုင်ပါတယ်။"
+      : "I'm Kaung's portfolio assistant, so I can only answer about Kaung — his skills, projects and experience. Try asking about Shoppie or Smart Ride!";
+  }
   for (const [pattern, english, burmeseAnswer] of FAQ_RULES) {
     if (pattern.test(text)) return burmese ? burmeseAnswer : english;
   }
@@ -244,5 +254,5 @@ export function faqAnswer(question: string): string | null {
 export function fallbackAnswer(question: string): string {
   return isBurmese(question)
     ? "အဲဒီမေးခွန်းကို အခုချက်ချင်း အတိအကျ မဖြေနိုင်သေးပါဘူး။ Kaung ရဲ့ project တစ်ခုချင်း (Shoppie, Smart Ride, We Talk စသည်) အကြောင်း မေးနိုင်ပါတယ်၊ ဒါမှမဟုတ် kkaunghtetzanthar@gmail.com ကနေ တိုက်ရိုက် ဆက်သွယ်နိုင်ပါတယ်။"
-    : "I can't answer that one precisely right now. Try asking about a specific project (Shoppie, Smart Ride, We Talk…) or Kaung's skills and experience — or contact him directly at kkaunghtetzanthar@gmail.com.";
+    : "I'm Kaung's portfolio assistant, so I mainly answer about Kaung — his skills, projects and experience. Try asking about a specific project (Shoppie, Smart Ride, We Talk…), or contact him directly at kkaunghtetzanthar@gmail.com.";
 }
