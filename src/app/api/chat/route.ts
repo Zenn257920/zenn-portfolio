@@ -63,7 +63,7 @@ async function askGemini(
   let lastStatus = "unknown";
   for (const model of models) {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 15_000);
+    const timeout = setTimeout(() => controller.abort(), 10_000);
     try {
       const res = await fetch(
         `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
@@ -89,7 +89,7 @@ async function askGemini(
           `Gemini request failed for ${model} with status ${res.status}`,
         );
         lastStatus = `http-${res.status}`;
-        if (res.status === 404) continue; // try the next model
+        if ([404, 429, 503].includes(res.status)) continue; // next model
         return { text: null, status: lastStatus };
       }
       const data = (await res.json()) as {
