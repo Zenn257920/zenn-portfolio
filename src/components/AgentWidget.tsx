@@ -26,7 +26,7 @@ const CHIPS = [
   { label: "Skills", question: "What are his skills?" },
   { label: "Projects", question: "Project တွေ ပြပါ" },
   { label: "Hire him", question: "How can I hire him?" },
-  { label: "Ask AI", question: "Why should we hire Kaung for a frontend role?" },
+  { label: "Ask AI", question: null }, // focus input, let visitor type
 ];
 
 // Render plain URLs in answers as safe clickable links.
@@ -244,7 +244,11 @@ export default function AgentWidget() {
                 <button
                   key={chip.label}
                   type="button"
-                  onClick={() => submit(chip.question)}
+                  onClick={() =>
+                    chip.question
+                      ? submit(chip.question)
+                      : inputRef.current?.focus()
+                  }
                   disabled={typing}
                   className="rounded-full border border-accent/40 bg-accent/10 px-3 py-1.5 text-xs font-semibold text-accent-deep transition-colors hover:bg-accent/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-50 dark:text-[#ff8a50]"
                 >
