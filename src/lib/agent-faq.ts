@@ -199,7 +199,7 @@ const FAQ_RULES: Array<[RegExp, string, string]> = [
     "Kaung ရဲ့ အဓိက skills တွေက React, Next.js, TypeScript, Tailwind CSS, Redux Toolkit, REST API နဲ့ PostgreSQL ပါ။ Bootstrap, Material UI, DaisyUI, Framer Motion လည်း သုံးပါတယ်။",
   ],
   [
-    /projects|ပရောဂျက်/,
+    /projects?\b|ပရောဂျက်|project တွေ/,
     PROJECTS_OVERVIEW_EN,
     PROJECTS_OVERVIEW_MY,
   ],
@@ -258,6 +258,6 @@ export function faqAnswer(question: string): string | null {
 /** Used when Gemini is unavailable (no key, quota, error) — never breaks. */
 export function fallbackAnswer(question: string): string {
   return isBurmese(question)
-    ? "အဲဒီမေးခွန်းကို အခုချက်ချင်း အတိအကျ မဖြေနိုင်သေးပါဘူး။ Kaung ရဲ့ project တစ်ခုချင်း (Shoppie, Smart Ride, We Talk စသည်) အကြောင်း မေးနိုင်ပါတယ်၊ ဒါမှမဟုတ် kkaunghtetzanthar@gmail.com ကနေ တိုက်ရိုက် ဆက်သွယ်နိုင်ပါတယ်။"
+    ? "ကျွန်တော်က Kaung ရဲ့ portfolio assistant ပါ။ Kaung ရဲ့ skills, projects, experience အကြောင်း မေးနိုင်ပါတယ် — project တစ်ခုချင်း (Shoppie, Smart Ride, We Talk စသည်) အသေးစိတ် ရှင်းပြပေးနိုင်ပါတယ်။"
     : "I'm Kaung's portfolio assistant, so I mainly answer about Kaung — his skills, projects and experience. Try asking about a specific project (Shoppie, Smart Ride, We Talk…), or contact him directly at kkaunghtetzanthar@gmail.com.";
 }
