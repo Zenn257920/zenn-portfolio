@@ -179,7 +179,7 @@ const FAQ_RULES: Array<[RegExp, string, string]> = [
     (p): [RegExp, string, string] => [p.pattern, p.en, p.my],
   ),
   [
-    /hire|contact|email|phone|reach|job|work with|ဆက်သွယ်|အလုပ်အပ်|ဖုန်း/,
+    /hire|contact|email|phone|reach (him|kaung)|work with (him|kaung)|ဆက်သွယ်|အလုပ်အပ်|ဖုန်း/,
     "You can reach Kaung at kkaunghtetzanthar@gmail.com or 09-666500045. He is based in Yangon, Myanmar.",
     "Kaung ကို kkaunghtetzanthar@gmail.com သို့မဟုတ် 09-666500045 ကနေ ဆက်သွယ်နိုင်ပါတယ်။ Yangon မှာ အခြေစိုက်ပါတယ်။",
   ],
@@ -189,17 +189,17 @@ const FAQ_RULES: Array<[RegExp, string, string]> = [
     "Kaung က University of Computer Studies, Magway မှာ B.C.Sc. တက်နေပြီး 2027 February မှာ ဘွဲ့ရဖို့ မျှော်မှန်းထားပါတယ်။",
   ],
   [
-    /experience|innovix|insurance|work history|အတွေ့အကြုံ/,
+    /experience|work history|အတွေ့အကြုံ/,
     "Kaung started as a Frontend Developer Intern at Innovix Solutions (3 months) and continued as a Junior Frontend Developer (3 months). He built interfaces for the Core Insurance System (an AMI life insurance web app) and its Customer Care Admin Panel with React and TypeScript, integrating REST APIs. Ask about the insurance system for more detail.",
     "Kaung က Innovix Solutions မှာ Frontend Developer Intern (၃ လ) အဖြစ် စပြီး Junior Frontend Developer (၃ လ) အဖြစ် ဆက်လုပ်ခဲ့ပါတယ်။ Core Insurance System နဲ့ Customer Care Admin Panel တွေမှာ React + TypeScript ဖြင့် REST API တွေ ချိတ်ဆက် ဆောက်ခဲ့ပါတယ်။",
   ],
   [
-    /skill|tech|stack|language|framework|ကျွမ်းကျင်|တတ်တာ/,
+    /skills?|tech stack|ကျွမ်းကျင်/,
     "Kaung's core skills are React, Next.js, TypeScript, Tailwind CSS, Redux Toolkit, REST APIs and PostgreSQL. He also uses Bootstrap, Material UI, DaisyUI, Framer Motion and Git/GitHub.",
     "Kaung ရဲ့ အဓိက skills တွေက React, Next.js, TypeScript, Tailwind CSS, Redux Toolkit, REST API နဲ့ PostgreSQL ပါ။ Bootstrap, Material UI, DaisyUI, Framer Motion လည်း သုံးပါတယ်။",
   ],
   [
-    /project|work|app|portfolio|ပရောဂျက်|လုပ်ထားတာ/,
+    /projects|ပရောဂျက်/,
     PROJECTS_OVERVIEW_EN,
     PROJECTS_OVERVIEW_MY,
   ],
@@ -236,9 +236,14 @@ export function faqAnswer(question: string): string | null {
   const burmese = isBurmese(question);
   // "Who is <someone else>?" is off-topic for a portfolio agent — redirect
   // instead of answering about Kaung.
+  const knownTopic =
+    /kaung|zenn|innovix|shoppie|smart ?ride|we ?talk|notebook|attendance|expense|movie|myanglish|portfolio/.test(
+      text,
+    );
   if (
-    /who (is|are) (?!kaung\b|zenn\b|he\b|you\b)/.test(text) ||
-    /where (is|are) (?!kaung\b|he\b|you\b)/.test(text)
+    !knownTopic &&
+    (/who (is|are) (?!kaung\b|zenn\b|he\b|you\b)/.test(text) ||
+      /where (is|are) (?!kaung\b|he\b|you\b)/.test(text))
   ) {
     return burmese
       ? "ကျွန်တော်က Kaung ရဲ့ portfolio assistant ပါ။ Kaung ရဲ့ skills, projects, experience အကြောင်းပဲ ဖြေပေးနိုင်ပါတယ်။"
