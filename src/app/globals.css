@@ -70,3 +70,70 @@ body {
 .dark ::-webkit-scrollbar-thumb {
   background: #1e1e1e;
 }
+
+/* Agent mascot (#36 Lime Robot) + typing dots — see AgentWidget.tsx */
+.zenn-robot {
+  animation: zenn-robot-bob 2.8s ease-in-out infinite;
+  overflow: visible;
+}
+.zenn-robot-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: zenn-robot-blink 4.2s infinite;
+}
+.zenn-robot-antenna {
+  animation: zenn-robot-antenna 1.6s ease-in-out infinite;
+}
+.zenn-typing-dot {
+  animation: zenn-typing 1.1s ease-in-out infinite;
+}
+@keyframes zenn-robot-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(1.5deg);
+  }
+}
+@keyframes zenn-robot-blink {
+  0%,
+  91%,
+  100% {
+    transform: scaleY(1);
+  }
+  94% {
+    transform: scaleY(0.08);
+  }
+  97% {
+    transform: scaleY(1);
+  }
+}
+@keyframes zenn-robot-antenna {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes zenn-typing {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zenn-robot,
+  .zenn-robot-eyes,
+  .zenn-robot-antenna,
+  .zenn-typing-dot {
+    animation: none;
+  }
+}

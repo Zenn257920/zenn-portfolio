@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
+import AgentWidget from "@/components/AgentWidget";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
@@ -31,6 +32,8 @@ export default function RootLayout({
         className={`${inter.variable} ${grotesk.variable} font-sans antialiased`}
       >
         {children}
+        {/* Portfolio agent — mounted once here so it appears on every page */}
+        <AgentWidget />
       </body>
     </html>
   );
