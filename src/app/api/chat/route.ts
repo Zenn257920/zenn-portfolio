@@ -45,48 +45,69 @@ async function askGemini(
 ): Promise<{ text: string | null; status: string }> {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) return { text: null, status: "no-key" };
-  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+  // Configured model first, then known-good fallbacks if it 404s
+  // (model renamed/retired or env value mistyped).
+  const configured = (process.env.GEMINI_MODEL || "gemini-3.8-flash")
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, "-");
+  const models = [
+    ...new Set([
+      configured,
+      "gemini-3.5-flash-lite",
+      "gemini-4-hydrogen",
+      "gemini-flash-latest",
+    ]),
+  ];
 
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 15_000);
-  try {
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
-      {
-        method: "POST",
-        signal: controller.signal,
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": apiKey,
+  let lastStatus = "unknown";
+  for (const model of models) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15_000);
+    try {
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+        {
+          method: "POST",
+          signal: controller.signal,
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": apiKey,
+          },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+            contents: history.map((m) => ({
+              role: m.role === "assistant" ? "model" : "user",
+              parts: [{ text: m.content }],
+            })),
+            generationConfig: { maxOutputTokens: 400, temperature: 0.4 },
+          }),
         },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-          contents: history.map((m) => ({
-            role: m.role === "assistant" ? "model" : "user",
-            parts: [{ text: m.content }],
-          })),
-          generationConfig: { maxOutputTokens: 400, temperature: 0.4 },
-        }),
-      },
-    );
-    if (!res.ok) {
-      console.error(`Gemini request failed with status ${res.status}`);
-      return { text: null, status: `http-${res.status}` };
+      );
+      if (!res.ok) {
+        console.error(
+          `Gemini request failed for ${model} with status ${res.status}`,
+        );
+        lastStatus = `http-${res.status}`;
+        if (res.status === 404) continue; // try the next model
+        return { text: null, status: lastStatus };
+      }
+      const data = (await res.json()) as {
+        candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+      };
+      const text = data.candidates?.[0]?.content?.parts
+        ?.map((part) => part.text ?? "")
+        .join("")
+        .trim();
+      return { text: text || null, status: text ? "ok" : "empty" };
+    } catch {
+      console.error("Gemini request errored or timed out");
+      return { text: null, status: "timeout-or-network" };
+    } finally {
+      clearTimeout(timeout);
     }
-    const data = (await res.json()) as {
-      candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
-    };
-    const text = data.candidates?.[0]?.content?.parts
-      ?.map((part) => part.text ?? "")
-      .join("")
-      .trim();
-    return { text: text || null, status: text ? "ok" : "empty" };
-  } catch {
-    console.error("Gemini request errored or timed out");
-    return { text: null, status: "timeout-or-network" };
-  } finally {
-    clearTimeout(timeout);
   }
+  return { text: null, status: lastStatus };
 }
 
 export async function POST(request: Request) {
