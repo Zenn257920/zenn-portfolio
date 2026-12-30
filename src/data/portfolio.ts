@@ -251,7 +251,7 @@ export const fallbackPortfolio: PortfolioData = {
       "description": "A production carpool app built with Next.js 15, React, TypeScript and Tailwind CSS — 11 pages and 27 API routes. Riders search and book rides, drivers offer rides and manage them from a dashboard, and passengers can request a shared ride. A real server database (Neon PostgreSQL + Drizzle) keeps riders and drivers in sync across phones, with Better Auth login, separate passenger and driver accounts, a wallet with manual top-up and cash, and Leaflet maps.",
       "highlight": "Fair-split pricing: shared fares split by route segment, driver paid only when a ride is accepted",
       "tech": "Next.js, React, TypeScript, Tailwind CSS, Neon PostgreSQL, Drizzle, Better Auth, Leaflet",
-      "demo_url": "https://smart-ride-app-eight.vercel.app/",
+      "demo_url": "https://shared-ride.kaunghtetzanthar.com",
       "source_url": "https://github.com/Zenn257920/smart-ride-app",
       "sort_order": 4
     },
@@ -275,7 +275,7 @@ export const fallbackPortfolio: PortfolioData = {
       "description": "A real-time chat app for friends. Sign up with email and password or Google, add friends, then chat 1:1 or in groups — no public rooms, friends only. Messages, photos, voice messages, reactions, replies and edits sync live, with typing indicators, presence, push notifications that work when the app is closed, and a Together counter on private chats. Built as an Android app with Capacitor from the same Next.js codebase, backed by Neon PostgreSQL.",
       "highlight": "Friends-only 1:1 and group chat with live sync and closed-app push notifications",
       "tech": "Next.js, React, TypeScript, Tailwind CSS, Neon PostgreSQL, Drizzle, Better Auth, Firebase FCM, Capacitor",
-      "demo_url": "https://couple-chat-umber.vercel.app/",
+      "demo_url": "https://we-talk.kaunghtetzanthar.com",
       "source_url": "https://github.com/Zenn257920/couple-chat",
       "sort_order": 6
     }
