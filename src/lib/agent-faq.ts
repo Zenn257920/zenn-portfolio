@@ -68,9 +68,9 @@ const PROJECTS: Project[] = [
     name: "Expense Tracker",
     pattern: /expense|myfinance|finance app|budget app/,
     facts:
-      "Expense Tracker (MyFinance) — personal finance app, live at https://expense-tracker-dusky-nine-25.vercel.app. Dashboard with income/expense tracking by category, six-month chart, transaction search and filters, categories, loans and CSV export. Standout feature: Burmese voice entry — speak in Burmese or English and a local parser understands Burmese digits and number words (like five thousand, one lakh), categories and dates, then fills the form for review before saving. Also an Android app via Capacitor with native speech recognition. Tech: Next.js, React, TypeScript, Tailwind CSS, Neon PostgreSQL, Drizzle, Better Auth, Capacitor. Highlight: Burmese voice transactions with a custom number-word parser.",
-    en: "Expense Tracker (MyFinance) is Kaung's personal finance app.\n• Income/expense tracking by category, dashboard with six-month chart, search, filters, loans and CSV export\n• Standout feature: Burmese voice entry — speak in Burmese or English and it understands Burmese digits and number words (five thousand, one lakh), then fills in amount, category and date for you\n• Also an Android app via Capacitor\nTech: Next.js, TypeScript, Tailwind CSS, Neon PostgreSQL, Drizzle, Better Auth, Capacitor.\nLive: https://expense-tracker-dusky-nine-25.vercel.app",
-    my: "Expense Tracker (MyFinance) က Kaung ရဲ့ ကိုယ်ပိုင် ငွေကြေးမှတ်တဲ့ app ပါ။\n• Category အလိုက် ဝင်/ထွက် မှတ်တာ, ၆ လစာ chart, search, filter, loan, CSV export ပါတယ်\n• ထူးခြားချက်က မြန်မာအသံဖြင့် ထည့်လို့ရတာ — မြန်မာဂဏန်းနဲ့ \"ငါးထောင်\" \"တစ်သိန်း\" လို စကားလုံးတွေကို နားလည်ပြီး form ကို အလိုအလျောက် ဖြည့်ပေးတယ်\n• Capacitor ဖြင့် Android app လည်း ရှိတယ်\nTech: Next.js, TypeScript, Tailwind CSS, Neon PostgreSQL, Drizzle, Better Auth, Capacitor။\nLive: https://expense-tracker-dusky-nine-25.vercel.app",
+      "Expense Tracker (MyFinance) — personal finance app, live at https://expense.kaunghtetzanthar.com. Dashboard with income/expense tracking by category, six-month chart, transaction search and filters, categories, loans and CSV export. Standout feature: Burmese voice entry — speak in Burmese or English and a local parser understands Burmese digits and number words (like five thousand, one lakh), categories and dates, then fills the form for review before saving. Also an Android app via Capacitor with native speech recognition. Tech: Next.js, React, TypeScript, Tailwind CSS, Neon PostgreSQL, Drizzle, Better Auth, Capacitor. Highlight: Burmese voice transactions with a custom number-word parser.",
+    en: "Expense Tracker (MyFinance) is Kaung's personal finance app.\n• Income/expense tracking by category, dashboard with six-month chart, search, filters, loans and CSV export\n• Standout feature: Burmese voice entry — speak in Burmese or English and it understands Burmese digits and number words (five thousand, one lakh), then fills in amount, category and date for you\n• Also an Android app via Capacitor\nTech: Next.js, TypeScript, Tailwind CSS, Neon PostgreSQL, Drizzle, Better Auth, Capacitor.\nLive: https://expense.kaunghtetzanthar.com",
+    my: "Expense Tracker (MyFinance) က Kaung ရဲ့ ကိုယ်ပိုင် ငွေကြေးမှတ်တဲ့ app ပါ။\n• Category အလိုက် ဝင်/ထွက် မှတ်တာ, ၆ လစာ chart, search, filter, loan, CSV export ပါတယ်\n• ထူးခြားချက်က မြန်မာအသံဖြင့် ထည့်လို့ရတာ — မြန်မာဂဏန်းနဲ့ \"ငါးထောင်\" \"တစ်သိန်း\" လို စကားလုံးတွေကို နားလည်ပြီး form ကို အလိုအလျောက် ဖြည့်ပေးတယ်\n• Capacitor ဖြင့် Android app လည်း ရှိတယ်\nTech: Next.js, TypeScript, Tailwind CSS, Neon PostgreSQL, Drizzle, Better Auth, Capacitor။\nLive: https://expense.kaunghtetzanthar.com",
   },
   {
     name: "Movie Translate",
@@ -144,6 +144,7 @@ System and its Customer Care Admin Panel (detail below).
 Education: B.C.Sc. student at the University of Computer Studies, Magway,
 expected to graduate in February 2027.
 Contact: kkaunghtetzanthar@gmail.com, phone 09-666500045.
+GitHub: https://github.com/Zenn257920
 CV: downloadable from this portfolio via the Download CV button (/api/cv).
 
 PROJECTS IN DETAIL:
@@ -170,7 +171,7 @@ const FAQ_RULES: Array<[RegExp, string, string]> = [
     "Kaung ရဲ့ CV ကို ဒီ portfolio က Download CV ခလုတ်ကနေ ရယူနိုင်ပါတယ် (/api/cv)။",
   ],
   [
-    /salary|price|cost|charge|rate|available|availability|လစာ|ဈေး|ဘယ်လောက်|အားလား/,
+    /salary|price|cost|charge|rate|available|availability|freelance|looking for (a )?(job|work)|open to work|လစာ|ဈေး|ဘယ်လောက်|အားလား/,
     "I don't have confirmed information about salary, pricing or availability — please ask Kaung directly at kkaunghtetzanthar@gmail.com or 09-666500045.",
     "လစာ၊ ဈေးနှုန်း၊ availability အကြောင်း အတိအကျ မသိပါဘူး။ Kaung ကို kkaunghtetzanthar@gmail.com သို့မဟုတ် 09-666500045 ကနေ တိုက်ရိုက် မေးပေးပါ။",
   ],
@@ -189,14 +190,24 @@ const FAQ_RULES: Array<[RegExp, string, string]> = [
     "Kaung က University of Computer Studies, Magway မှာ B.C.Sc. တက်နေပြီး 2027 February မှာ ဘွဲ့ရဖို့ မျှော်မှန်းထားပါတယ်။",
   ],
   [
-    /experience|work history|အတွေ့အကြုံ/,
+    /github|git hub/,
+    "Kaung's GitHub is https://github.com/Zenn257920 — his live projects and their source code are there.",
+    "Kaung ရဲ့ GitHub က https://github.com/Zenn257920 ပါ — live project တွေနဲ့ source code တွေ အဲဒီမှာ ရှိပါတယ်။",
+  ],
+  [
+    /how old|his age|အသက်/,
+    "Kaung doesn't share his age publicly here — ask him directly at kkaunghtetzanthar@gmail.com if you need it.",
+    "Kaung က အသက်ကို ဒီမှာ public မပြထားပါဘူး။ လိုအပ်ရင် kkaunghtetzanthar@gmail.com ကနေ တိုက်ရိုက် မေးပေးပါ။",
+  ],
+  [
+    /experience|work history|what did (he|kaung) do at innovix|innovix.*(do|work|role)|အတွေ့အကြုံ/,
     "Kaung started as a Frontend Developer Intern at Innovix Solutions (3 months) and continued as a Junior Frontend Developer (3 months). He built interfaces for the Core Insurance System (an AMI life insurance web app) and its Customer Care Admin Panel with React and TypeScript, integrating REST APIs. Ask about the insurance system for more detail.",
     "Kaung က Innovix Solutions မှာ Frontend Developer Intern (၃ လ) အဖြစ် စပြီး Junior Frontend Developer (၃ လ) အဖြစ် ဆက်လုပ်ခဲ့ပါတယ်။ Core Insurance System နဲ့ Customer Care Admin Panel တွေမှာ React + TypeScript ဖြင့် REST API တွေ ချိတ်ဆက် ဆောက်ခဲ့ပါတယ်။",
   ],
   [
-    /skills?|tech stack|ကျွမ်းကျင်/,
-    "Kaung's core skills are React, Next.js, TypeScript, Tailwind CSS, Redux Toolkit, REST APIs and PostgreSQL. He also uses Bootstrap, Material UI, DaisyUI, Framer Motion and Git/GitHub.",
-    "Kaung ရဲ့ အဓိက skills တွေက React, Next.js, TypeScript, Tailwind CSS, Redux Toolkit, REST API နဲ့ PostgreSQL ပါ။ Bootstrap, Material UI, DaisyUI, Framer Motion လည်း သုံးပါတယ်။",
+    /skills?|tech stack|does (he|kaung) know|backend|full.?stack|\.net|ကျွမ်းကျင်/,
+    "Kaung's core skills are React, Next.js, TypeScript, Tailwind CSS, Redux Toolkit, REST APIs and PostgreSQL. He builds full-stack Next.js apps (API routes + Neon PostgreSQL), and has also built a .NET 8 Windows app (Myanglish Keyboard). He also uses Bootstrap, Material UI, DaisyUI, Framer Motion and Git/GitHub.",
+    "Kaung ရဲ့ အဓိက skills တွေက React, Next.js, TypeScript, Tailwind CSS, Redux Toolkit, REST API နဲ့ PostgreSQL ပါ။ Full-stack Next.js app တွေ (API route + Neon PostgreSQL) ဆောက်ပြီး .NET 8 Windows app (Myanglish Keyboard) လည်း ဆောက်ထားပါတယ်။ Bootstrap, Material UI, DaisyUI, Framer Motion လည်း သုံးပါတယ်။",
   ],
   [
     /projects?\b|ပရောဂျက်|project တွေ/,
@@ -204,7 +215,7 @@ const FAQ_RULES: Array<[RegExp, string, string]> = [
     PROJECTS_OVERVIEW_MY,
   ],
   [
-    /where (is|are) (kaung|he|you)|where.*based|location|kaung.*ဘယ်မှာ|ဘယ်မှာ.*နေတာ/,
+    /where (is|are|does) (kaung|he|you)|where.*(live|based)|location|kaung.*ဘယ်မှာ|ဘယ်မှာ.*နေတာ|နေရပ်/,
     "Kaung is based in Yangon, Myanmar.",
     "Kaung က Yangon, Myanmar မှာ အခြေစိုက်ပါတယ်။",
   ],

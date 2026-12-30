@@ -263,7 +263,7 @@ export const fallbackPortfolio: PortfolioData = {
       "description": "A personal finance dashboard for tracking income and expenses by category, with a dashboard, six-month chart, transaction search and filters, categories, loans and CSV export. The standout feature is Burmese voice entry: speak in Burmese or English, and a local parser understands Burmese digits, number words like five thousand and one lakh, categories and dates, then fills in the amount, type, category and date for review before saving. Data lives in Neon PostgreSQL via Drizzle, with Better Auth login and Yangon-time dates.",
       "highlight": "Burmese voice transactions — speak and the form fills itself, no typing",
       "tech": "Next.js, React, TypeScript, Tailwind CSS, Neon PostgreSQL, Drizzle, Better Auth",
-      "demo_url": "https://expense-tracker.vercel.app/",
+      "demo_url": "https://expense.kaunghtetzanthar.com",
       "source_url": "https://github.com/Zenn257920/expense-tracker",
       "sort_order": 5
     },
